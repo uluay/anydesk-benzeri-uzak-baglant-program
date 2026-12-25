@@ -1,0 +1,49 @@
+name: Derle
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Varsayılan sunucu adresi (wss://...)"
+        required: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm test
+        working-directory: server
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4 }
+      - run: flutter pub get && flutter analyze && flutter test
+        working-directory: app
+
+  build:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows
+            output: app/build/windows/x64/runner/Release
+          - os: ubuntu-latest
+            target: apk
+            output: app/build/app/outputs/flutter-apk/app-release.apk
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - if: matrix.target == 'apk'
+        uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.50.4 }
+      - run: flutter build ${{ matrix.target }} --release "--dart-define=SERVER_URL=${{ inputs.server_url || 'ws://localhost:8080' }}"
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uzak-baglanti-${{ matrix.target }}
+          path: ${{ matrix.output }}

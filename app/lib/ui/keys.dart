@@ -1,0 +1,32 @@
+import 'package:flutter/services.dart';
+
+/// Fiziksel klavyedeki tuşların Windows sanal tuş kodları.
+final Map<LogicalKeyboardKey, int> virtualKeys = {
+  LogicalKeyboardKey.backspace: 0x08,
+  LogicalKeyboardKey.tab: 0x09,
+  LogicalKeyboardKey.enter: 0x0D,
+  LogicalKeyboardKey.numpadEnter: 0x0D,
+  LogicalKeyboardKey.shiftLeft: 0xA0,
+  LogicalKeyboardKey.shiftRight: 0xA1,
+  LogicalKeyboardKey.controlLeft: 0xA2,
+  LogicalKeyboardKey.controlRight: 0xA3,
+  LogicalKeyboardKey.altLeft: 0xA4,
+  LogicalKeyboardKey.altRight: 0xA5,
+  LogicalKeyboardKey.metaLeft: 0x5B,
+  LogicalKeyboardKey.capsLock: 0x14,
+  LogicalKeyboardKey.escape: 0x1B,
+  LogicalKeyboardKey.space: 0x20,
+  LogicalKeyboardKey.pageUp: 0x21,
+  LogicalKeyboardKey.pageDown: 0x22,
+  LogicalKeyboardKey.end: 0x23,
+  LogicalKeyboardKey.home: 0x24,
+  LogicalKeyboardKey.arrowLeft: 0x25,
+  LogicalKeyboardKey.arrowUp: 0x26,
+  LogicalKeyboardKey.arrowRight: 0x27,
+  LogicalKeyboardKey.arrowDown: 0x28,
+  LogicalKeyboardKey.insert: 0x2D,
+  LogicalKeyboardKey.delete: 0x2E,
+  for (var i = 0; i < 10; i++) LogicalKeyboardKey(0x30 + i): 0x30 + i,
+  for (var i = 0; i < 26; i++) LogicalKeyboardKey(0x61 + i): 0x41 + i,
+  for (var i = 0; i < 12; i++) LogicalKeyboardKey(LogicalKeyboardKey.f1.keyId + i): 0x70 + i,
+};
